@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>چت آنلاین | WebSocket</title>
+    <!-- لینک به فایل استایل جدید -->
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- کانتینر اصلی چت (ابتدا مخفی است) -->
+    <div class="container hidden">
+      <!-- هدر چت برای نمایش وضعیت آنلاین -->
+      <div class="chat-header">
+        <div class="app-title">اتصال زنده</div>
+        <div class="online-status-badge">
+          <span class="online-dot"></span>
+          <p>0 کاربر آنلاین</p>
+        </div>
+      </div>
+
+      <!-- لیست پیام‌ها -->
+      <div class="chats">
+        <!-- پیام‌ها توسط جاوااسکریپت اینجا اضافه می‌شوند -->
+      </div>
+
+      <!-- باکس ارسال پیام -->
+      <div class="send-box">
+        <input
+          class="send-input"
+          type="text"
+          placeholder="پیام خود را بنویسید..."
+          autocomplete="off"
+        />
+        <button type="button" class="send-btn">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- صفحه ورود اولیه -->
+    <div class="firstLogin">
+      <h2>ورود به چت روم</h2>
+      <input name="username" type="text" placeholder="نام خود را وارد کنید..." autocomplete="off" />
+      <button type="button">ورود به اتاق</button>
+    </div>
+
+    <!-- محل نمایش هشدارها (Toast) -->
+    <div class="alert-container"></div>
+
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
