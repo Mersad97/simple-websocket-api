@@ -1,3 +1,4 @@
+// script.js
 const container = document.querySelector(".container");
 const firstLogin = document.querySelector(".firstLogin");
 const alertContainer = document.querySelector(".alert-container");
