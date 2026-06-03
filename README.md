@@ -29,21 +29,16 @@
 
 ## 📁 ساختار پروژه
 
+```bash
 project/
-
 ├── backend/
-
 │ └── server.js # سرور WebSocket
-
 ├── frontend/
-
 │ ├── index.html # صفحه اصلی چت
-
 │ ├── style.css # استایل‌های پروژه
-
 │ └── script.js # منطق سمت کلاینت
-
 └── package.json # وابستگی‌ها و اسکریپت‌ها
+```
 
 ## 🚀 نصب و اجرا
 
@@ -57,26 +52,23 @@ project/
 1. **کلون کردن مخزن**
 
 ```bash
-git clone https://github.com/your-username/websocket-chat.git
-cd websocket-chat
+git clone https://github.com/Mersad97/simple-websocket-api.git
+cd backend
 ```
 
 نصب وابستگی‌ها
 
 ```bash
 npm install
-اجرای سرور
-```
-
-```bash
-npm start
-یا در حالت توسعه:
+نصب پیشنیاز ها
 ```
 
 ```bash
 node backend/server.js
-اجرای فرانت‌اند
+اجرای سرور
 ```
+
+#### اجرای فرانت‌اند
 
 فایل index.html را با یک سرور محلی اجرا کنید (مثل Live Server در VS Code)
 
@@ -110,14 +102,23 @@ const wsUrl = `ws://localhost:8080/?username=${encodeURIComponent(name)}&${
 ```
 
 📡 پروتکل ارتباطی
+
 پیام‌های دریافتی/ارسالی
+
 نوع پیام توضیح ساختار
+
 login_success لاگین موفق { type, id, name, clients }
+
 new_client کاربر جدید وارد شد { type, name, id }
+
 chat_message پیام چت { type, id, name, text }
+
 client_disconnected کاربر خارج شد { type, name, id }
+
 🎯 قابلیت‌های فنی
+
 سمت سرور (server.js)
+
 مدیریت همزمان چندین کلاینت
 
 تولید نام یکتا در صورت تکراری بودن
@@ -127,6 +128,7 @@ client_disconnected کاربر خارج شد { type, name, id }
 مدیریت قطع ارتباط و بروزرسانی وضعیت
 
 سمت کلاینت (script.js)
+
 اتصال خودکار مجدد در صورت قطعی
 
 ذخیره اطلاعات کاربر در localStorage
@@ -134,22 +136,6 @@ client_disconnected کاربر خارج شد { type, name, id }
 نمایش وضعیت آنلاین کاربران به صورت لحظه‌ای
 
 اسکرول خودکار به آخرین پیام
-
-🎨 سفارشی‌سازی ظاهر
-متغیرهای CSS در فایل style.css:
-
-```css
-:root {
-  --primary-color: #4f46e5; /* رنگ اصلی */
-  --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --bg-color: #f3f4f6; /* رنگ پس‌زمینه */
-  --chat-bg: #ffffff; /* رنگ پس‌زمینه چت */
-  --my-msg-bg: #4f46e5; /* رنگ پیام خودم */
-  --other-msg-bg: #e5e7eb; /* رنگ پیام دیگران */
-  --online-color: #10b981; /* رنگ آنلاین */
-  --offline-color: #9ca3af; /* رنگ آفلاین */
-}
-```
 
 🔒 نکات امنیتی
 اعتبارسنجی نام کاربر در سرور
