@@ -30,12 +30,19 @@
 ## 📁 ساختار پروژه
 
 project/
+
 ├── backend/
+
 │ └── server.js # سرور WebSocket
+
 ├── frontend/
+
 │ ├── index.html # صفحه اصلی چت
+
 │ ├── style.css # استایل‌های پروژه
+
 │ └── script.js # منطق سمت کلاینت
+
 └── package.json # وابستگی‌ها و اسکریپت‌ها
 
 ## 🚀 نصب و اجرا
@@ -52,19 +59,24 @@ project/
 ```bash
 git clone https://github.com/your-username/websocket-chat.git
 cd websocket-chat
+```
+
 نصب وابستگی‌ها
 
-bash
+```bash
 npm install
 اجرای سرور
+```
 
-bash
+```bash
 npm start
 یا در حالت توسعه:
+```
 
-bash
+```bash
 node backend/server.js
 اجرای فرانت‌اند
+```
 
 فایل index.html را با یک سرور محلی اجرا کنید (مثل Live Server در VS Code)
 
@@ -82,24 +94,28 @@ node backend/server.js
 تغییر پورت سرور
 در فایل backend/server.js خط زیر را ویرایش کنید:
 
-javascript
+```javascript
 
 server.listen(8080, () => {
   console.log("WebSocket server is running on port 8080");
 });
 تغییر آدرس WebSocket در کلاینت
 در فایل frontend/script.js، آدرس WebSocket را تغییر دهید:
+```
 
-javascript
+```javascript
+const wsUrl = `ws://localhost:8080/?username=${encodeURIComponent(name)}&${
+  id ? `userid=${id}` : ""
+}`;
+```
 
-const wsUrl = `ws://localhost:8080/?username=${encodeURIComponent(name)}&${ id ? `userid=${id}` : "" }`;
 📡 پروتکل ارتباطی
 پیام‌های دریافتی/ارسالی
-نوع پیام	توضیح	ساختار
-login_success	لاگین موفق	{ type, id, name, clients }
-new_client	کاربر جدید وارد شد	{ type, name, id }
-chat_message	پیام چت	{ type, id, name, text }
-client_disconnected	کاربر خارج شد	{ type, name, id }
+نوع پیام توضیح ساختار
+login_success لاگین موفق { type, id, name, clients }
+new_client کاربر جدید وارد شد { type, name, id }
+chat_message پیام چت { type, id, name, text }
+client_disconnected کاربر خارج شد { type, name, id }
 🎯 قابلیت‌های فنی
 سمت سرور (server.js)
 مدیریت همزمان چندین کلاینت
@@ -122,17 +138,18 @@ client_disconnected	کاربر خارج شد	{ type, name, id }
 🎨 سفارشی‌سازی ظاهر
 متغیرهای CSS در فایل style.css:
 
-css
+```css
 :root {
-  --primary-color: #4f46e5;      /* رنگ اصلی */
+  --primary-color: #4f46e5; /* رنگ اصلی */
   --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --bg-color: #f3f4f6;            /* رنگ پس‌زمینه */
-  --chat-bg: #ffffff;             /* رنگ پس‌زمینه چت */
-  --my-msg-bg: #4f46e5;          /* رنگ پیام خودم */
-  --other-msg-bg: #e5e7eb;       /* رنگ پیام دیگران */
-  --online-color: #10b981;        /* رنگ آنلاین */
-  --offline-color: #9ca3af;       /* رنگ آفلاین */
+  --bg-color: #f3f4f6; /* رنگ پس‌زمینه */
+  --chat-bg: #ffffff; /* رنگ پس‌زمینه چت */
+  --my-msg-bg: #4f46e5; /* رنگ پیام خودم */
+  --other-msg-bg: #e5e7eb; /* رنگ پیام دیگران */
+  --online-color: #10b981; /* رنگ آنلاین */
+  --offline-color: #9ca3af; /* رنگ آفلاین */
 }
+```
 
 🔒 نکات امنیتی
 اعتبارسنجی نام کاربر در سرور
@@ -169,7 +186,5 @@ css
 📄 مجوز
 این پروژه تحت مجوز ISC منتشر شده است.
 
-
 ⭐ اگر از این پروژه خوشتان آمد، به آن ستاره دهید!
 🐛 باگ یا ایده‌ای دارید؟ Issue جدید باز کنید.
-```
