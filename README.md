@@ -33,11 +33,12 @@
 project/
 ├── backend/
 │ └── server.js # سرور WebSocket
-├── frontend/
-│ ├── index.html # صفحه اصلی چت
-│ ├── style.css # استایل‌های پروژه
-│ └── script.js # منطق سمت کلاینت
-└── package.json # وابستگی‌ها و اسکریپت‌ها
+│ └── package.json # وابستگی‌ها و اسکریپت‌ها
+└── frontend/
+  ├── index.html # صفحه اصلی چت
+  ├── style.css # استایل‌های پروژه
+  └── script.js # منطق سمت کلاینت
+
 ```
 
 ## 🚀 نصب و اجرا
